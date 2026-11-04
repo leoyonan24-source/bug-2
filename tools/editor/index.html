@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pelagic — Scratch editor</title>
+  <style>html,body,#app {width:100%;height:100%;margin:0;overflow:hidden}</style>
+</head>
+<body>
+  <div id="app"></div>
+  <script src="/node_modules/react/umd/react.production.min.js"></script>
+  <script src="/node_modules/react-dom/umd/react-dom.production.min.js"></script>
+  <script src="/node_modules/redux/dist/redux.min.js"></script>
+  <script src="/node_modules/react-redux/dist/react-redux.min.js"></script>
+  <script>
+    window.react = React;
+    window['react-dom'] = ReactDOM;
+    window.redux = Redux;
+    window['react-redux'] = ReactRedux;
+  </script>
+  <script src="/gui/package/dist/scratch-gui.js"></script>
+  <script>
+    GUI.setAppElement(document.getElementById('app'));
+    const Editor = GUI.AppStateHOC(GUI.default);
+    ReactDOM.createRoot(document.getElementById('app')).render(React.createElement(Editor, {
+      projectId: '1',
+      projectHost: location.origin + '/projects',
+      assetHost: location.origin + '/assets',
+      canSave: false,
+      canEditTitle: true,
+      projectTitle: 'Pelagic — Evolving Ecosystem',
+      showNewFeatureCallouts: false,
+      onVmInit: vm => { window.vm = vm; },
+      onProjectLoaded: () => { window.projectLoaded = true; }
+    }));
+  </script>
+</body>
+</html>

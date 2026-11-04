@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+
+tools/editor/node_modules/
+tools/editor/gui/
+tools/editor/*.tgz
+tools/editor/*metadata.json
