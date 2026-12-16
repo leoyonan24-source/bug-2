@@ -4,16 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#112737">
-  <meta name="description" content="A free side-view fishing game with a rolling ocean, a boat you can steer, and fish to catch.">
+  <meta name="description" content="A free 3D fishing game with a steerable boat, a rolling ocean, and fish to catch.">
   <link rel="canonical" href="https://leoyonan24-source.github.io/bug-2/">
   <link rel="icon" href="./assets/fishing-bobber.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./fishing-3d.css">
   <title>Fishing Sandbox</title>
 </head>
 <body>
   <main id="game" aria-label="Fishing Sandbox">
     <canvas id="world"></canvas>
-    <canvas id="effects"></canvas>
     <header id="toolbar" hidden>
       <div class="readout" aria-label="Boat heading and speed">
         <span id="compass" aria-hidden="true">▲</span><span id="boat-heading">000° N</span><span id="boat-speed">0.0 kn</span>
@@ -27,11 +26,20 @@
       </nav>
     </header>
     <button id="helm" class="world-prompt" type="button" hidden><kbd>E</kbd> Enter helm</button>
-    <div id="throttle-readout" class="world-prompt" hidden></div>
+    <section id="helm-controls" aria-label="Helm controls" hidden>
+      <div class="throttle" role="group" aria-label="Throttle">
+        <button type="button" data-throttle="0">Stop</button>
+        <button type="button" data-throttle=".5">Half</button>
+        <button type="button" data-throttle="1">Full</button>
+      </div>
+      <span><kbd>A</kbd> Port <kbd>D</kbd> Starboard</span>
+    </section>
     <aside id="tackle" aria-label="Quick slots" hidden>
       <div id="item-label" aria-live="polite"></div>
       <div id="quick-slots"></div>
+      <button id="fish-action" type="button" hidden>Cast <kbd>Space</kbd></button>
     </aside>
+    <img id="bite" alt="" hidden>
     <div id="catch-notice" role="status" hidden></div>
     <div id="cast-charge" role="meter" aria-label="Cast strength" aria-valuemin="0" aria-valuemax="100" hidden><i></i></div>
     <button id="tap-target" type="button" aria-label="Tap to attract a fish" hidden><img src="./assets/fishing-tap-button.svg" alt="Tap"></button>
@@ -59,29 +67,34 @@
     <section id="controls" class="panel" aria-labelledby="controls-title" hidden>
       <div class="panel-bar"><h2 id="controls-title">Controls</h2><button type="button" data-close>Close</button></div>
       <dl>
-        <dt>A / D or ← / →</dt><dd>Walk or steer</dd>
-        <dt>W / S while walking</dt><dd>Take the stairs or hatch</dd>
-        <dt>E</dt><dd>Enter or leave the helm. Drag the throttle to choose a speed.</dd>
-        <dt>Mouse or Space</dt><dd>Hold and release to cast. Tap for a bite, then keep the fish inside the white box.</dd>
-        <dt>B / M / N</dt><dd>Bag, map, and settings</dd>
+        <dt>W A S D / arrows</dt><dd>Walk relative to the camera. Use the stairs and open hatch to change decks.</dd>
+        <dt>Right drag</dt><dd>Orbit the camera. Scroll to zoom.</dd>
+        <dt>Left click</dt><dd>Use buttons, select gear, or click a throttle stop.</dd>
+        <dt>E</dt><dd>Enter or leave the helm. Steer left with A and right with D.</dd>
+        <dt>Space</dt><dd>Hold and release to cast. Tap while waiting for a bite. Hold or release to move the white reel box.</dd>
+        <dt>B / M / N</dt><dd>Bag, map, and weather settings</dd>
       </dl>
-      <a download="fishing-engine.sb3" href="./fishing-engine.sb3">Download Scratch project</a>
+      <div class="downloads">
+        <a download="AK-4829-RT.glb" href="./boat.glb">Boat model (.glb)</a>
+        <a download="fishing-engine.sb3" href="./fishing-engine.sb3">Scratch project</a>
+      </div>
     </section>
     <div id="launch" class="launch">
       <div class="launch-copy">
         <h1>Fishing Sandbox</h1>
         <button type="button" id="play" disabled>Loading</button>
+        <p class="desktop-tip">Right-drag to look around. Scroll to zoom.</p>
         <p id="launch-error" hidden></p>
       </div>
     </div>
   </main>
   <nav id="touch" aria-label="Touch controls" hidden>
     <button type="button" data-hold="a" aria-label="Walk left">←</button>
-    <button type="button" data-hold="w" aria-label="Climb">↑</button>
-    <button type="button" data-hold="s" aria-label="Go down">↓</button>
+    <button type="button" data-hold="w" aria-label="Walk forward">↑</button>
+    <button type="button" data-hold="s" aria-label="Walk backward">↓</button>
     <button type="button" data-hold="d" aria-label="Walk right">→</button>
     <button type="button" data-hold=" " class="fish-touch">Fish</button>
   </nav>
-  <script type="module" src="./game/main.js"></script>
+  <script type="module" src="./game/fishing-3d.js"></script>
 </body>
 </html>
